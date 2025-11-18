@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campanas Interactivas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #f4f4f4;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(5, 120px);
+      gap: 20px;
+    }
+    .bell {
+      width: 120px;
+      height: 120px;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .vibrate {
+      animation: shake 0.2s;
+    }
+    @keyframes shake {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(10deg); }
+      50% { transform: rotate(-10deg); }
+      75% { transform: rotate(10deg); }
+      100% { transform: rotate(0deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="bell1.png" class="bell" data-sound="bell1.mp3" />
+    <img src="bell2.png" class="bell" data-sound="bell2.mp3" />
+    <img src="bell3.png" class="bell" data-sound="bell3.mp3" />
+    <img src="bell4.png" class="bell" data-sound="bell4.mp3" />
+    <img src="bell5.png" class="bell" data-sound="bell5.mp3" />
+  </div>
+
+  <script>
+    document.querySelectorAll('.bell').forEach(bell => {
+      const sound = new Audio(bell.dataset.sound);
+
+      bell.addEventListener('click', () => {
+        bell.classList.add('vibrate');
+        sound.currentTime = 0;
+        sound.play();
+
+        setTimeout(() => bell.classList.remove('vibrate'), 200);
+      });
+    });
+  </script>
+</body>
+</html>
